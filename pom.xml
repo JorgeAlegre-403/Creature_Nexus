@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.example</groupId>
-    <artifactId>Create_Nexus</artifactId>
+    <artifactId>Creature_Nexus</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>Create_Nexus</name>
     <description>Create_Nexus</description>

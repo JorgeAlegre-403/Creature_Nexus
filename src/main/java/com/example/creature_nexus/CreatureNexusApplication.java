@@ -1,4 +1,4 @@
-package com.example.create_nexus;
+package com.example.creature_nexus;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
