@@ -1,4 +1,4 @@
-package com.example.create_nexus.model;
+package com.example.creature_nexus.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -29,7 +29,7 @@ public class Mazo {
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "mazo_criatura",
-            joinColumns = @JoinColumn(name="mazo_id"),
+            joinColumns = @JoinColumn(name = "mazo_id"),
             inverseJoinColumns = @JoinColumn(name = "criatura_id")
     )
     private List<Criatura> criaturas = new ArrayList<>();
@@ -42,6 +42,27 @@ public class Mazo {
     }
 
     public Mazo() {
+    }
+
+    public int getCosteTotal() {
+        return criaturas.stream()
+                .mapToInt(Criatura::getCoste)
+                .sum();
+    }
+
+    public long getCantidadPorElemento(String nombreElemento) {
+        return criaturas.stream()
+                .filter(c -> c.getElemento() != null && nombreElemento.equalsIgnoreCase(c.getElemento().getNombre()))
+                .count();
+    }
+
+    public boolean esValido() {
+        if (criaturas.size() != 8) return false;
+        if (getCosteTotal() > 100) return false;
+        if (getCantidadPorElemento("Fuego") < 2) return false;
+        if (getCantidadPorElemento("Agua") < 2) return false;
+        if (getCantidadPorElemento("Planta") < 2) return false;
+        return true;
     }
 
     public Long getId() {

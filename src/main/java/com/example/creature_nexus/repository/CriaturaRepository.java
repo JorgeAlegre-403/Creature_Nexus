@@ -1,6 +1,6 @@
-package com.example.create_nexus.repository;
+package com.example.creature_nexus.repository;
 
-import com.example.create_nexus.model.Criatura;
+import com.example.creature_nexus.model.Criatura;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -13,5 +13,6 @@ public interface CriaturaRepository extends JpaRepository<Criatura,Long> {
     Optional<Criatura> findByNombre(String nombre);
     boolean existsByNombre(String nombre);
     boolean existsAllByNombreAndIdNot(String nombre, Long id);
-    List<Criatura> findByElemento(Long elementoId);
+    List<Criatura> findByElementoId(Long elementoId);
+
 }

@@ -1,13 +1,12 @@
-package com.example.create_nexus.repository;
+package com.example.creature_nexus.repository;
 
-import com.example.create_nexus.model.Partida;
-import jakarta.servlet.http.Part;
+import com.example.creature_nexus.model.Partida;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-public interface PartidaRepository extends JpaRepository<Part,Long> {
+public interface PartidaRepository extends JpaRepository<Partida,Long> {
     List<Partida> findAllByOrderByFechaHoraDesc();
 }

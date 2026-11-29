@@ -1,6 +1,6 @@
-package com.example.create_nexus.repository;
+package com.example.creature_nexus.repository;
 
-import com.example.create_nexus.model.Mazo;
+import com.example.creature_nexus.model.Mazo;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -19,4 +19,6 @@ public interface MazoRepository extends JpaRepository<Mazo, Long> {
     boolean existsByNombre(String nombre);
 
     boolean existsByNombreAndIdNot(String nombre, Long id);
+
+    List<Mazo> id(Long id);
 }

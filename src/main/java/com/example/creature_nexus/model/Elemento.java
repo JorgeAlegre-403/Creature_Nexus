@@ -1,4 +1,4 @@
-package com.example.create_nexus.model;
+package com.example.creature_nexus.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
